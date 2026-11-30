@@ -630,6 +630,23 @@
                   </div>
               </div>
             </div>
+            <!-- ระบบจองห้อง (ผู้ใช้สั่ง 2026-11-30): หน้าแบบ MRBS ของห้องสมุด ไม่ต้อง login · จองด้วยชื่อ → QR → ยืนยันการเข้าใช้ห้อง → แอร์เปิดเอง -->
+            <div class="buu-subsection buu-subsection--final" id="buu-booking">
+              <div class="subsection-head">
+                <h3 class="subsection-title subsection-title--badge font-thai">ระบบจองห้อง (30/11/26)</h3>
+              </div>
+              <div class="group-cards">
+                  <div
+                    @click="openSplineDesign('BUUBookingV301126')"
+                    class="neon-btn spline-link-card card-detail label-tight hover:from-violet-100 hover:to-violet-300"
+                  >
+                    <div class="card-content">
+                      <img src="/momay/momay-enlightenment-art.jpg" alt="ระบบจองห้อง" class="w-12 h-12 object-contain" />
+                      <span class="font-thai"><span class="card-date">30/11/26</span>ระบบจองห้องศึกษากลุ่ม ชั้น 3<span class="card-note">จองด้วยชื่อ · QR แทนกุญแจ · ยืนยันการเข้าใช้ห้อง · แอร์เปิดเอง · CCTV</span></span>
+                    </div>
+                  </div>
+              </div>
+            </div>
           </div>
       </div>
     </div>
@@ -846,6 +863,7 @@ const splineLinks: Record<string, string> = {
   BUUFinalReport: '/momay/BUUFinalReport',
   BUUFinalStudent: '/momay/BUUFinalStudent',
   MomayV101126: '/momay/MomayV101126',
+  BUUBookingV301126: '/momay/BUUBookingV301126',
   MomayNuV271026: '/momay/MomayNuV271026',
   MomayNuV301026: '/momay/MomayNuV301026',
   MomayNuV301026B: '/momay/MomayNuV301026B',
@@ -957,7 +975,7 @@ function closeRoom() {
 
 function openSplineDesign(key: string) {
   // BUU V31126 + งานส่ง Final BUU: ไม่ถามรหัสที่นี่ — แอป Momay ถามรหัสเองตอนเปิดหน้า
-  if (key === 'MomayV31126' || key === 'MomayV101126' || key.startsWith('BUUFinal')) {
+  if (key === 'MomayV31126' || key === 'MomayV101126' || key === 'BUUBookingV301126' || key.startsWith('BUUFinal')) {
     const direct = splineLinks[key]
     if (direct) window.open(direct, '_blank', 'noopener,noreferrer')
     return
