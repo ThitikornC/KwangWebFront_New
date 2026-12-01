@@ -35,7 +35,10 @@ const targets: Record<string, string> = {
   // ── Espresso HMNU (vercel) ──
   EspressoEnlightenment: 'https://espressohmnu.vercel.app/data',
   EspressoStudent: 'https://espressohmnu.vercel.app/s',
-  EspressoStudentMrJob: 'https://espressohmnu.vercel.app/s?as=2'
+  EspressoStudentMrJob: 'https://espressohmnu.vercel.app/s?as=2',
+  // ── Espresso HMNU V.ใหม่ (railway) ──
+  EnlightenmentRE04: 'https://espressohmnu-production.up.railway.app/EnlightenmentRE04',
+  StudentFSSNUEdition: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-11226'
 }
 
 const url = ref<string | null>(null)
