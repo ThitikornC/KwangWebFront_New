@@ -73,6 +73,7 @@ const targets: Record<string, string> = {
   BUUFinalStudent: 'https://momaymodelbuu-production.up.railway.app/allmomay-V31126/student',
   MomayV101126: 'https://momaymodelbuu-production.up.railway.app/allmomay-V71126',   // V101126 (10/11/26)
   BUUBookingV301126: 'https://momaymodelbuu-production.up.railway.app/mrbs-V301126',   // ระบบจองห้อง (30/11/26)
+  BUUBookingV23: 'https://momaymodelbuu-production.up.railway.app/booking-V2.3',   // ระบบจองห้อง MOMAY V2.3 (2/12/26)
   MomayNuV271026: 'https://momaynu-production.up.railway.app/allmomay-V271026',
   MomayNuV301026: 'https://momaynu-production.up.railway.app/allmomay-V301026',
   MomayNuV301026B: 'https://momaynu-production.up.railway.app/allmomay-V301026B',

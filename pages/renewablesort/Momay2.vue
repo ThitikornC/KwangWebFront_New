@@ -645,6 +645,15 @@
                       <span class="font-thai"><span class="card-date">30/11/26</span>ระบบจองห้องศึกษากลุ่ม ชั้น 3<span class="card-note">จองด้วยชื่อ · QR แทนกุญแจ · ยืนยันการเข้าใช้ห้อง · แอร์เปิดเอง · CCTV</span></span>
                     </div>
                   </div>
+                  <div
+                    @click="openSplineDesign('BUUBookingV23')"
+                    class="neon-btn spline-link-card card-detail label-tight hover:from-violet-100 hover:to-violet-300"
+                  >
+                    <div class="card-content">
+                      <img src="/momay/momay-enlightenment-art.jpg" alt="ระบบจองห้อง V2.3" class="w-12 h-12 object-contain" />
+                      <span class="font-thai"><span class="card-date">2/12/26</span>ระบบจองห้อง MOMAY V2.3<span class="card-note">ตารางการจอง · จองด่วน · QR · ยืนยันเข้าใช้ · นับถอยหลัง · สถานะแอร์</span></span>
+                    </div>
+                  </div>
               </div>
             </div>
           </div>
@@ -864,6 +873,7 @@ const splineLinks: Record<string, string> = {
   BUUFinalStudent: '/momay/BUUFinalStudent',
   MomayV101126: '/momay/MomayV101126',
   BUUBookingV301126: '/momay/BUUBookingV301126',
+  BUUBookingV23: '/momay/BUUBookingV23',
   MomayNuV271026: '/momay/MomayNuV271026',
   MomayNuV301026: '/momay/MomayNuV301026',
   MomayNuV301026B: '/momay/MomayNuV301026B',
@@ -975,7 +985,7 @@ function closeRoom() {
 
 function openSplineDesign(key: string) {
   // BUU V31126 + งานส่ง Final BUU: ไม่ถามรหัสที่นี่ — แอป Momay ถามรหัสเองตอนเปิดหน้า
-  if (key === 'MomayV31126' || key === 'MomayV101126' || key === 'BUUBookingV301126' || key.startsWith('BUUFinal')) {
+  if (key === 'MomayV31126' || key === 'MomayV101126' || key === 'BUUBookingV301126' || key === 'BUUBookingV23' || key.startsWith('BUUFinal')) {
     const direct = splineLinks[key]
     if (direct) window.open(direct, '_blank', 'noopener,noreferrer')
     return
