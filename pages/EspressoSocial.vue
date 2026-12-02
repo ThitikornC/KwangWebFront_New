@@ -42,6 +42,7 @@ const CARDS_NEW: KwLinkCard[] = [
 
 const CARDS_41: KwLinkCard[] = [
   { label: 'Espresso Enlightenment RE4.1', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentRE41', newTab: true },
+  { label: 'Espresso Student FSSNU Edition', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentFSSNUEdition', newTab: true },
 ]
 </script>
 
