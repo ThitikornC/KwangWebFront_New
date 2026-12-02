@@ -47,6 +47,8 @@ const CARDS_41: KwLinkCard[] = [
 
 <style scoped>
 .sect { margin-top: clamp(24px, 4vw, 48px); }
-.date { margin: 0 0 12px; font-size: 16px; color: rgba(29, 27, 25, 0.6); }
-.rule { margin: clamp(24px, 4vw, 40px) 0; border: 0; border-top: 1px solid rgba(29, 27, 25, 0.14); }
+.date { margin: 0 0 8px; font-size: 16px; color: rgba(29, 27, 25, 0.6); }
+.rule { margin: clamp(14px, 2vw, 20px) 0; border: 0; border-top: 1px solid rgba(29, 27, 25, 0.14); }
+/* การ์ดสูงเท่ากันทุกใบ (ชื่อ 1–3 บรรทัด) · เฉพาะหน้านี้ */
+.sect :deep(.lc__card) { min-height: 108px; }
 </style>
