@@ -39,7 +39,8 @@ const targets: Record<string, string> = {
   // ── Espresso HMNU V.ใหม่ (railway) ──
   EnlightenmentRE04: 'https://espressohmnu-production.up.railway.app/EnlightenmentRE04',
   StudentFSSNUEdition: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-11226',
-  EnlightenmentRE41: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.1'
+  EnlightenmentRE41: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.1',
+  StudentFSSNUEdition81226: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-81226'
 }
 
 const url = ref<string | null>(null)
