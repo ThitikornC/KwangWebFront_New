@@ -51,6 +51,7 @@ const CARDS_41: KwLinkCard[] = [
 const CARDS_81226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment RE4.1', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentRE41', newTab: true },
   { label: 'Espresso Student Solo Leveling Edition', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentFSSNUEdition81226', newTab: true },
+  { label: 'Espresso Enlightenment V.Hidden Figures', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentHiddenFigures', newTab: true },
 ]
 </script>
 

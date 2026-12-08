@@ -40,7 +40,8 @@ const targets: Record<string, string> = {
   EnlightenmentRE04: 'https://espressohmnu-production.up.railway.app/EnlightenmentRE04',
   StudentFSSNUEdition: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-11226',
   EnlightenmentRE41: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.1',
-  StudentFSSNUEdition81226: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-81226'
+  StudentFSSNUEdition81226: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-81226',
+  EnlightenmentHiddenFigures: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.2/v2' // กระดานดำ VRE4.2 V2
 }
 
 const url = ref<string | null>(null)
