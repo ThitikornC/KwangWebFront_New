@@ -16,6 +16,9 @@
       <hr class="rule" />
       <p class="date">8 ธันวาคม 2569</p>
       <KwLinkCards :items="CARDS_81226" />
+      <hr class="rule" />
+      <p class="date">9 ธันวาคม 2569</p>
+      <KwLinkCards :items="CARDS_91226" />
     </section>
   </KwShell>
 </template>
@@ -52,6 +55,9 @@ const CARDS_81226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment RE4.1', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentRE41', newTab: true },
   { label: 'Espresso Student Solo Leveling Edition', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentFSSNUEdition81226', newTab: true },
   { label: 'Espresso Enlightenment V.Hidden Figures', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentHiddenFigures', newTab: true },
+]
+
+const CARDS_91226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment V.Espresso Knowledge', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentKnowledge', newTab: true },
 ]
 </script>
