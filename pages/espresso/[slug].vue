@@ -41,7 +41,8 @@ const targets: Record<string, string> = {
   StudentFSSNUEdition: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-11226',
   EnlightenmentRE41: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.1',
   StudentFSSNUEdition81226: 'https://espressohmnu-production.up.railway.app/FSSNU-Edition-81226',
-  EnlightenmentHiddenFigures: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.2/v2' // กระดานดำ VRE4.2 V2
+  EnlightenmentHiddenFigures: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.2/v2', // กระดานดำ VRE4.2 V2
+  EnlightenmentKnowledge: 'https://espressohmnu-production.up.railway.app/EnlightenmentKnowledge' // ESPRESSO Knowledge (คลังทักษะ)
 }
 
 const url = ref<string | null>(null)
