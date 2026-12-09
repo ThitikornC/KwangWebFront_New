@@ -5,11 +5,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, navigateTo } from '#imports'
 
 const route = useRoute()
-const slug = String(route.params.slug || '')
+// /espresso/<key>/<path ต่อท้าย> เช่น /espresso/EnlightenmentKnowledge/skills/03.2.5 → เปิดหน้านั้นใน iframe
+const parts = ([] as string[]).concat(route.params.slug as any || [])
+const slug = String(parts[0] || '')
+const rest = parts.slice(1).map(encodeURIComponent).join('/')
+const withRest = (u: string) => rest ? u.replace(/\/+$/, '') + '/' + rest : u
 
 const targets: Record<string, string> = {
   espresso_pharmacy: 'https://my.spline.design/espresopharmacy-a21edee004531a425af1c2768331add8/',
@@ -57,7 +61,7 @@ onMounted(async () => {
         return (String(l.slug || '').toLowerCase() === s) || (String(l.dbSlug || '').toLowerCase() === s) || (String(l.name || '').toLowerCase() === s) || (String(l.url || '').toLowerCase().endsWith('/' + s))
       })
       if (found && found.deployedUrl) {
-        url.value = String(found.deployedUrl)
+        url.value = withRest(String(found.deployedUrl))
         return
       }
     }
@@ -67,7 +71,20 @@ onMounted(async () => {
   }
 
   // fallback to local mapping
-  url.value = targets[slug] || targets[slug.toLowerCase()] || null
-  if (!url.value) await navigateTo('/', { replace: true })
+  const base = targets[slug] || targets[slug.toLowerCase()] || null
+  if (!base) return navigateTo('/', { replace: true })
+  url.value = withRest(base)
+  // หน้าใน iframe ส่ง path ใหม่มา (postMessage) → อัปเดต URL ของหน้านี้ให้ตรง (รีเฟรช/แชร์แล้วอยู่ที่เดิม)
+  const origin = new URL(base).origin
+  const basePath = new URL(base).pathname.replace(/\/+$/, '')
+  onMsg = (ev: MessageEvent) => {
+    if (ev.origin !== origin || ev.data?.type !== 'espresso-path') return
+    const p = String(ev.data.path || '')
+    if (!p.startsWith(basePath)) return
+    history.replaceState(history.state, '', `/espresso/${slug}${p.slice(basePath.length)}`)
+  }
+  window.addEventListener('message', onMsg)
 })
+let onMsg: ((ev: MessageEvent) => void) | null = null
+onBeforeUnmount(() => { if (onMsg) window.removeEventListener('message', onMsg) })
 </script>
