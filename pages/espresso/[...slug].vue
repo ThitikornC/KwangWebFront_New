@@ -13,7 +13,9 @@ const route = useRoute()
 const parts = ([] as string[]).concat(route.params.slug as any || [])
 const slug = String(parts[0] || '')
 const rest = parts.slice(1).map(encodeURIComponent).join('/')
-const withRest = (u: string) => rest ? u.replace(/\/+$/, '') + '/' + rest : u
+// query (?manual=1 ฯลฯ) ส่งต่อเข้า iframe ด้วย · รีเฟรชแล้วอยู่หน้าเดิม
+const qs = route.fullPath.includes('?') ? route.fullPath.slice(route.fullPath.indexOf('?')) : ''
+const withRest = (u: string) => (rest ? u.replace(/\/+$/, '') + '/' + rest : u) + (qs ? (u.includes('?') ? '&' + qs.slice(1) : qs) : '')
 
 const targets: Record<string, string> = {
   espresso_pharmacy: 'https://my.spline.design/espresopharmacy-a21edee004531a425af1c2768331add8/',
@@ -81,7 +83,7 @@ onMounted(async () => {
   onMsg = (ev: MessageEvent) => {
     if (ev.origin !== origin || ev.data?.type !== 'espresso-path') return
     const p = String(ev.data.path || '')
-    if (!p.startsWith(basePath)) return
+    if (!p.startsWith(basePath) || !/^($|[/?])/.test(p.slice(basePath.length))) return
     history.replaceState(history.state, '', `/espresso/${slug}${p.slice(basePath.length)}`)
   }
   window.addEventListener('message', onMsg)
