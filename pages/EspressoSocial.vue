@@ -19,6 +19,9 @@
       <hr class="rule" />
       <p class="date">9 ธันวาคม 2569</p>
       <KwLinkCards :items="CARDS_91226" />
+      <hr class="rule" />
+      <p class="date">14 ธันวาคม 2569</p>
+      <KwLinkCards :items="CARDS_141226" />
     </section>
   </KwShell>
 </template>
@@ -60,6 +63,11 @@ const CARDS_81226: KwLinkCard[] = [
 const CARDS_91226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment V.Espresso Knowledge', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentKnowledge', newTab: true },
   { label: 'Espresso Enlightenment V.Grab the Anxiety', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentGrabTheAnxiety', newTab: true },
+]
+
+// V.ก่อนdata — ปรับรูปแบบหน้า Home และเพิ่มหน้าก่อน Data
+const CARDS_141226: KwLinkCard[] = [
+  { label: 'Espresso Enlightenment V.ก่อนdata', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentBeforeData', newTab: true },
 ]
 </script>
 
