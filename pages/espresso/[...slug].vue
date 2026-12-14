@@ -82,10 +82,16 @@ onMounted(async () => {
   const origin = new URL(base).origin
   const basePath = new URL(base).pathname.replace(/\/+$/, '')
   onMsg = (ev: MessageEvent) => {
-    if (ev.origin !== origin || ev.data?.type !== 'espresso-path') return
+    if (ev.origin !== origin) return
+    const type = ev.data?.type
+    if (type !== 'espresso-path' && type !== 'espresso-open') return
     const p = String(ev.data.path || '')
     if (!p.startsWith(basePath) || !/^($|[/?])/.test(p.slice(basePath.length))) return
-    history.replaceState(history.state, '', `/espresso/${slug}${p.slice(basePath.length)}`)
+    const kw = `/espresso/${slug}${p.slice(basePath.length)}`
+    if (type === 'espresso-path') return history.replaceState(history.state, '', kw)
+    // หน้าใน iframe ขอเปิดหน้าต่างใหม่ → เปิดเป็นลิงก์ของ Kwang (ไม่หลุดไปโดเมน railway) แล้วตอบกลับว่าเปิดแล้ว
+    window.open(kw, '_blank')
+    ;(ev.source as Window | null)?.postMessage({ type: 'espresso-open-ok', path: p }, ev.origin)
   }
   window.addEventListener('message', onMsg)
 })
