@@ -50,7 +50,7 @@ const targets: Record<string, string> = {
   EnlightenmentHiddenFigures: 'https://espressohmnu-production.up.railway.app/EnlightenmentVRE4.2/v2', // กระดานดำ VRE4.2 V2
   EnlightenmentKnowledge: 'https://espressohmnu-production.up.railway.app/EnlightenmentKnowledge', // ESPRESSO Knowledge (คลังทักษะ)
   EnlightenmentGrabTheAnxiety: 'https://espressohmnu-production.up.railway.app/EnlightenmentIntelligence', // V.Grab the Anxiety (1.1 Work Order REV 02)
-  EnlightenmentBeforeData: 'https://espressohmnu-production.up.railway.app/EnlightenmentV141226' // V.ก่อนdata (ปรับหน้า Home + เพิ่มหน้าก่อน Data)
+  EnlightenmentBeforeData: 'https://espressohmnu-production.up.railway.app/EnlightenmentV141226' // V.แยกทางเข้า Data (ปรับหน้า Home + เพิ่มหน้าก่อน Data)
 }
 
 const url = ref<string | null>(null)
