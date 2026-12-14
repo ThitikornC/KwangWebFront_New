@@ -67,7 +67,7 @@ const CARDS_91226: KwLinkCard[] = [
 
 // V.ก่อนdata — ปรับรูปแบบหน้า Home และเพิ่มหน้าก่อน Data
 const CARDS_141226: KwLinkCard[] = [
-  { label: 'Espresso Enlightenment V.แยกทางเข้า Data', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentBeforeData', newTab: true },
+  { label: 'Espresso Enlightenment V.แยกทางเข้า Data', logo: '/ESPRESSO_logo.png', href: '/espresso/Enlightenment141226', newTab: true },
 ]
 </script>
 
