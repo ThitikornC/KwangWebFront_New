@@ -19,7 +19,7 @@
       @click="c.action?.()"
     >
       <span class="lc__mark" aria-hidden="true"><img :src="c.logo" alt="" /></span>
-      <span class="lc__label font-th">{{ c.label }}</span>
+      <span class="lc__label font-th">{{ c.label }}<small v-if="c.desc" class="lc__desc">{{ c.desc }}</small></span>
       <span v-if="c.badge" class="lc__badge">{{ c.badge }}</span>
       <svg class="lc__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <path v-if="c.download" d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round" />
@@ -32,6 +32,7 @@
 <script setup lang="ts">
 export type KwLinkCard = {
   label: string
+  desc?: string // คำอธิบายบรรทัดล่าง (ตัวเล็ก)
   logo: string
   href?: string
   download?: boolean
@@ -66,6 +67,7 @@ defineProps<{ items: KwLinkCard[] }>()
 }
 .lc__mark img { width: 30px; height: 30px; object-fit: contain; }
 .lc__label { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: 'Noto Sans Thai', 'Montserrat', sans-serif; font-size: clamp(15px, 1.35vw, 17px); font-weight: 500; line-height: 1.45; }
+.lc__desc { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; line-height: 1.4; color: rgba(29, 27, 25, 0.6); }
 .lc__badge {
   position: absolute; top: -9px; right: 12px;
   padding: 2px 9px; font-family: 'Montserrat', sans-serif;

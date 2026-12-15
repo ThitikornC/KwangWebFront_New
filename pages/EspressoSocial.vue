@@ -78,7 +78,7 @@ const CARDS_141226: KwLinkCard[] = [
 // Student Prototype — ข้อมูลชุดสำเนา (ไม่เปลี่ยนตาม Enlightenment จริง) · ป๊อปอัป New Quest วนอัตโนมัติ
 const CARDS_151226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment V.แยกทางเข้า Data', logo: '/ESPRESSO_logo.png', href: '/espresso/Enlightenment141226', newTab: true },
-  { label: 'Espresso Student Prototype Refresh New Quest Automation', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentPrototype151226', newTab: true },
+  { label: 'Espresso Student Prototype', desc: 'Refresh New Quest Automation', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentPrototype151226', newTab: true },
 ]
 </script>
 
