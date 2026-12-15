@@ -63,11 +63,13 @@ const CARDS_81226: KwLinkCard[] = [
 const CARDS_91226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment V.Espresso Knowledge', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentKnowledge', newTab: true },
   { label: 'Espresso Enlightenment V.Grab the Anxiety', logo: '/ESPRESSO_logo.png', href: '/espresso/EnlightenmentGrabTheAnxiety', newTab: true },
+  { label: 'Espresso Student Solo Leveling Edition', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentFSSNUEdition81226', newTab: true },
 ]
 
-// V.ก่อนdata — ปรับรูปแบบหน้า Home และเพิ่มหน้าก่อน Data
+// V.แยกทางเข้า Data — ปรับรูปแบบหน้า Home และเพิ่มหน้าก่อน Data
 const CARDS_141226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment V.แยกทางเข้า Data', logo: '/ESPRESSO_logo.png', href: '/espresso/Enlightenment141226', newTab: true },
+  { label: 'Espresso Student Solo Leveling Edition', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentFSSNUEdition81226', newTab: true },
 ]
 </script>
 
