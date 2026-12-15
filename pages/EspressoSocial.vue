@@ -22,6 +22,9 @@
       <hr class="rule" />
       <p class="date">14 ธันวาคม 2569</p>
       <KwLinkCards :items="CARDS_141226" />
+      <hr class="rule" />
+      <p class="date">15 ธันวาคม 2569</p>
+      <KwLinkCards :items="CARDS_151226" />
     </section>
   </KwShell>
 </template>
@@ -70,6 +73,12 @@ const CARDS_91226: KwLinkCard[] = [
 const CARDS_141226: KwLinkCard[] = [
   { label: 'Espresso Enlightenment V.แยกทางเข้า Data', logo: '/ESPRESSO_logo.png', href: '/espresso/Enlightenment141226', newTab: true },
   { label: 'Espresso Student Solo Leveling Edition', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentFSSNUEdition81226', newTab: true },
+]
+
+// Student Prototype — ข้อมูลชุดสำเนา (ไม่เปลี่ยนตาม Enlightenment จริง) · ป๊อปอัป New Quest วนอัตโนมัติ
+const CARDS_151226: KwLinkCard[] = [
+  { label: 'Espresso Enlightenment V.แยกทางเข้า Data', logo: '/ESPRESSO_logo.png', href: '/espresso/Enlightenment141226', newTab: true },
+  { label: 'Espresso Student Prototype', logo: '/ESPRESSO_logo.png', href: '/espresso/StudentPrototype151226', newTab: true },
 ]
 </script>
 
