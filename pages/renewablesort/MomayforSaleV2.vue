@@ -44,6 +44,15 @@
             </b>
           </span>
         </div>
+
+        <!-- คู่มือผลิตภัณฑ์ — เปิดเป็น e-book พลิกหน้าในแท็บใหม่ -->
+        <a class="nav__book" href="/renewablesort/MomayHandbook" target="_blank" rel="noopener" aria-label="เปิด MOMAY Handbook (แท็บใหม่)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v13.4c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7z" />
+            <path d="M12 6.5v13.4" />
+          </svg>
+          <span class="nav__book-text"><small>MOMAY</small>HANDBOOK</span>
+        </a>
       </div>
     </header>
 
@@ -2773,6 +2782,29 @@ section {
 .brand__text small { font-size: 1rem; letter-spacing: 0.1em; white-space: nowrap; color: var(--muted); }
 .nav__live { display: flex; align-items: center; margin-left: auto; }
 .nav__live-tag { font-size: 1.16rem; padding-right: 20px; }
+.nav__book {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 14px;
+  border: 1px solid rgba(237, 27, 46, 0.55);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(237, 27, 46, 0.16), rgba(127, 24, 27, 0.08));
+  color: var(--txt);
+  text-decoration: none;
+  box-shadow: 0 0 0 0 rgba(237, 27, 46, 0);
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.nav__book svg { width: 26px; height: 26px; fill: none; stroke: #ff9aa2; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.nav__book-text { display: flex; flex-direction: column; line-height: 1.05; font-family: 'Poppins', 'Inter', sans-serif; font-weight: 600; font-size: 1.02rem; letter-spacing: 0.12em; white-space: nowrap; }
+.nav__book-text small { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; color: var(--muted); }
+.nav__book:hover {
+  background: linear-gradient(135deg, rgba(237, 27, 46, 0.32), rgba(127, 24, 27, 0.18));
+  border-color: var(--red);
+  box-shadow: 0 0 22px rgba(237, 27, 46, 0.35);
+  transform: translateY(-1px);
+}
 .navkpi {
   display: flex;
   flex-direction: column;
@@ -5814,6 +5846,9 @@ section {
 }
 @media (max-width: 975px) {
   .nav__live { display: none; }
+  .nav__book { margin-left: auto; padding: 7px 12px 7px 10px; gap: 8px; }
+  .nav__book svg { width: 22px; height: 22px; }
+  .nav__book-text { font-size: 0.86rem; }
   .showcase-body--split { grid-template-columns: minmax(0, 1fr); }
   .showcase-body--split .phone { margin-top: 4px; }
   .mm-hero { min-height: auto; }
@@ -5825,6 +5860,7 @@ section {
 /* แนวนอนบนแท็บเล็ต/มือถือ: ใช้เลย์เอาต์เดียวกับคอม แค่ย่อขนาดตามความสูงจอ */
 @media (orientation: landscape) and (min-width: 660px) and (max-width: 1100px) {
   .nav__live { display: flex; }
+  .nav__book { margin-left: 0; }
   .showcase-body--split { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 30px); }
   .showcase-body--split .phone { margin-top: 0; }
   .mm-hero { min-height: 100svh; }
@@ -6121,6 +6157,12 @@ section {
   }
   /* ป้าย LIVE กินที่ไปเปล่า ๆ — ตัดออกให้ตัวเลขทั้งสี่ได้ความกว้างเต็ม */
   .nav__live-tag { display: none; }
+  /* ปุ่ม Handbook อยู่แถวเดียวกับโลโก้ ตัวเลขสดลงไปแถวสอง */
+  .nav__book { order: 1; margin-left: auto; padding: 6px 11px 6px 9px; }
+  .nav__book svg { width: 20px; height: 20px; }
+  .nav__book-text { font-size: 0.78rem; letter-spacing: 0.1em; }
+  .nav__book-text small { font-size: 0.52rem; }
+  .nav__live { order: 2; }
   .navkpi,
   .navkpi:last-child,
   .navkpi:nth-last-child(-n+2),
