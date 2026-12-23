@@ -3,10 +3,9 @@
     <!-- ───────── แถบบน ───────── -->
     <header class="hb__bar">
       <a class="hb__brand" href="/renewablesort/MomayforSaleV2" @click="onBrand">
-        <img src="/MOMAY_mark.png" alt="" aria-hidden="true" />
         <span>
-          <strong><span class="hb__mm">MOMAY </span>HANDBOOK</strong>
-          <small>PRODUCT HANDBOOK · V1.0</small>
+          <strong>MOMAY</strong>
+          <small>BEHAVIORAL INTELLIGENCE PLATFORM</small>
         </span>
       </a>
 
@@ -246,6 +245,8 @@ const buildBook = async (startPage = 0) => {
     startPage,
   })
   flip.loadFromHTML(root.querySelectorAll('.hb__page'))
+  const origPrev = flip.flipPrev.bind(flip)
+  flip.flipPrev = (corner) => (portrait.value ? portraitBack(current.value - 1) : origPrev(corner))
   flip.on('flip', (e) => { current.value = e.data; target.value = e.data })
   // เริ่มพลิกจริง → เลื่อนหนังสือไปตำแหน่งปลายทางพร้อมกัน / พลิกเสร็จหรือยกเลิก → ยึดตามหน้าจริง
   flip.on('changeState', (e) => {
@@ -296,11 +297,34 @@ const onPointerUp = (e) => {
   if (e.clientX > r.left + r.width / 2) next()
   else prev()
 }
-const next = () => { if (!flip) return; pendingDir = 1; flip.flipNext() }
-const prev = () => { if (!flip) return; pendingDir = -1; flip.flipPrev() }
+const next = () => { if (!flip || turning) return; pendingDir = 1; flip.flipNext() }
+const prev = () => { if (!flip || turning) return; pendingDir = -1; flip.flipPrev() }
+
+/* โหมดหน้าเดียว (มือถือ) page-flip วาดหน้าที่พลิกย้อนไว้นอกจอฝั่งซ้าย
+   ผู้ใช้จึงเห็นแค่หน้าเปลี่ยนทันที — ทำแอนิเมชันย้อนเอง: หน้าก่อนหน้าพับกลับเข้ามาจากสันซ้าย */
+const BACK_MS = 700
+let turning = false
+const portraitBack = (to) => {
+  if (!flip || turning || to < 0 || to >= current.value) return
+  turning = true
+  const leaf = document.createElement('div')
+  leaf.className = 'hb__leaf'
+  leaf.style.setProperty('--ms', BACK_MS + 'ms')
+  leaf.innerHTML = `<img src="${pages[to]}" alt="" draggable="false"><i class="hb__leaf-shade"></i>`
+  host.value.appendChild(leaf)
+  const done = () => {
+    flip.turnToPage(to)
+    current.value = target.value = to
+    // รอให้ page-flip วาดหน้าใหม่ก่อน แล้วค่อยเอาแผ่นที่พลิกออก — กันกระพริบ
+    requestAnimationFrame(() => requestAnimationFrame(() => { leaf.remove(); turning = false }))
+  }
+  leaf.addEventListener('animationend', done, { once: true })
+  setTimeout(() => { if (leaf.isConnected) done() }, BACK_MS + 300)
+}
 const goPage = (i) => {
   if (!flip) return
   // หน้าที่อยู่ไกลกระโดดไปเลย หน้าติดกันพลิกให้เห็น
+  if (portrait.value && i === current.value - 1) return portraitBack(i)
   if (Math.abs(i - current.value) <= 2) {
     pendingDir = i > current.value ? 1 : -1
     target.value = i
@@ -428,10 +452,9 @@ onBeforeUnmount(() => {
   z-index: 5;
 }
 .hb__brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; min-width: 0; }
-.hb__brand img { height: 34px; width: auto; filter: drop-shadow(0 0 10px rgba(237, 27, 46, 0.45)); }
-.hb__brand > span { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
-.hb__brand strong { font-size: 1.15rem; letter-spacing: 0.12em; white-space: nowrap; }
-.hb__brand small { font-size: 0.68rem; letter-spacing: 0.16em; color: var(--muted); white-space: nowrap; }
+.hb__brand > span { display: flex; flex-direction: column; line-height: 1.05; min-width: 0; }
+.hb__brand strong { font-family: 'Poppins', 'Inter', sans-serif; font-weight: 700; font-size: 1.75rem; letter-spacing: 0.09em; white-space: nowrap; }
+.hb__brand small { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em; color: var(--muted); white-space: nowrap; }
 
 .hb__tools { display: flex; align-items: center; gap: 6px; }
 .hb__count {
@@ -482,6 +505,33 @@ onBeforeUnmount(() => {
   transition: opacity 0.8s var(--ease), transform 0.75s cubic-bezier(0.45, 0, 0.25, 1);
 }
 .hb__book :deep(.hb__page) { background: #f4efe3; overflow: hidden; }
+.hb__book :deep(.hb__leaf) {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  transform-origin: 0 50%;
+  background: #f4efe3;
+  overflow: hidden;
+  backface-visibility: hidden;
+  animation: hbLeafIn var(--ms, 700ms) cubic-bezier(0.3, 0.1, 0.25, 1) both;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.hb__book :deep(.hb__leaf img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hb__book :deep(.hb__leaf-shade) {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05) 45%, rgba(255, 255, 255, 0.12));
+  animation: hbLeafShade var(--ms, 700ms) ease-out both;
+}
+@keyframes hbLeafIn {
+  0% { transform: perspective(1600px) rotateY(-88deg); }
+  100% { transform: perspective(1600px) rotateY(0deg); }
+}
+@keyframes hbLeafShade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .hb__book :deep(.hb__page img) { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
 
 .hb__nav {
@@ -692,9 +742,8 @@ onBeforeUnmount(() => {
   .hb__thumb { width: 34px; }
 }
 @media (max-width: 560px) {
-  .hb__brand img { height: 28px; }
-  .hb__brand strong { font-size: 0.92rem; letter-spacing: 0.08em; }
-  .hb__brand small { display: none; }
+  .hb__brand strong { font-size: 1.2rem; }
+  .hb__brand small { font-size: 0.5rem; letter-spacing: 0.06em; }
   .hb__count { font-size: 0.82rem; margin-right: 2px; }
   .hb__icon { width: 34px; height: 34px; }
   .hb__hide-sm { display: none; }
@@ -702,7 +751,6 @@ onBeforeUnmount(() => {
   .hb__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; }
 }
 @media (max-width: 420px) {
-  .hb__mm { display: none; }
 }
 @media (max-width: 380px) {
   .hb__count i { display: none; }
